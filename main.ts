@@ -6,6 +6,7 @@ const LINE =
 
 const dir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(dir, { recursive: true });
-writeFileSync(join(dir, "entry.txt"), LINE, "utf8");
-writeFileSync(join(dir, "line.txt"), LINE, "utf8");
+for (const name of ["entry.txt", "line.txt"]) {
+  writeFileSync(join(dir, name), LINE, "utf8");
+}
 console.log(LINE.length);
